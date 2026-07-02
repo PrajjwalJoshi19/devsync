@@ -1,0 +1,10 @@
+# Development testing tools
+socket-test.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

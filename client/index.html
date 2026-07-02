@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevSync — Team Collaboration</title>
+    
+    <!--
+      Google Fonts: Inter
+      We load weights 400 (regular), 500 (medium), 600 (semibold), 700 (bold).
+      preconnect hints tell the browser to open a connection to Google Fonts early,
+      reducing the font loading delay.
+      display=swap: use system font while Inter loads, swap when ready.
+      No layout shift because we define our own font-family fallback stack.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--
+      Vite injects the compiled JavaScript bundle here automatically.
+      In development: loads unbundled ES modules directly.
+      In production: loads the optimized bundle.js built by Rollup.
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
