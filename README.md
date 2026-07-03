@@ -10,8 +10,8 @@ Built as a full-stack portfolio project demonstrating JWT authentication, Google
 
 | | URL |
 |---|---|
-| **Application** | [https://YOUR-APP.vercel.app](https://YOUR-APP.vercel.app) |
-| **API health check** | [https://YOUR-API.onrender.com/api/v1/health](https://YOUR-API.onrender.com/api/v1/health) |
+| **Application** | [https://devsync-ebon.vercel.app](https://devsync-ebon.vercel.app) |
+| **API health check** | [https://devsync-api-xirr.onrender.com/api/v1/health](https://devsync-api-xirr.onrender.com/api/v1/health) |
 
 > **Note:** The backend runs on Render's free tier, which spins down after 15 minutes of inactivity. The first request after idle may take 30–50 seconds to wake the server. Subsequent requests are fast.
 
@@ -55,18 +55,22 @@ Built as a full-stack portfolio project demonstrating JWT authentication, Google
 ---
 
 ## Architecture
-┌─────────────────────┐           HTTPS / REST            ┌──────────────────────┐
-│    React SPA        │ ────────────────────────────────▶ │    Express API        │
-│    (Vercel CDN)     │ ◀──────────────────────────────── │    (Render)           │
-└──────────┬──────────┘       JSON  { success, data }     └──────────┬───────────┘
-│                                                           │
-│                  WebSocket (Socket.io)                   │
-└───────────────────────────────────────────────────────────┘
-│
-┌──────────▼───────────┐
-│   MongoDB Atlas       │
-│   (M0 free tier)      │
-└──────────────────────┘
+
+```text
++-------------------------+       HTTPS / REST (JSON)        +--------------------------+
+|        React SPA        |=================================>|       Express API        |
+|      (Vercel CDN)       |<=================================|         (Render)         |
++-------------------------+                                  +--------------------------+
+       ^             ||                                                   ||
+       |             ||                                                   ||
+       |             ||             WebSocket (Socket.io)                 ||
+       |             +====================================================+|
+       |                                                                  ||
+       |                                                                  \/
+       |                                                     +--------------------------+
+       +-----------------------------------------------------|       MongoDB Atlas      |
+                                                             |      (M0 Free Tier)      |
+                                                             +--------------------------+
 
 **Request lifecycle — moving a task to Done:**
 
