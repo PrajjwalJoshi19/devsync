@@ -58,6 +58,19 @@ export default {
       boxShadow: {
         'card': '0 1px 3px rgba(0, 0, 0, 0.3)',
       },
+
+      backgroundSize: {
+        '300%': '300%',
+      },
+      animation: {
+        'gradient': 'gradient 8s linear infinite',
+      },
+      keyframes: {
+        gradient: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+      },
     },
   },
 

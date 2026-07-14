@@ -167,15 +167,10 @@ const googleCallback = async (req, res, next) => {
     //   1. Reads the token from window.location.search (the URL query string)
     //   2. Stores it in localStorage
     //   3. Redirects to the dashboard
-    if (process.env.NODE_ENV === 'development') {
-      // Redirect to our own token display endpoint (defined in server.js)
-      return res.redirect(
-        `http://localhost:${process.env.PORT || 5000}/api/v1/auth/token-display?token=${token}`
-      );
-    }
-
-    // Production redirect to React frontend
-    return res.redirect(`${process.env.CLIENT_URL}/auth/callback?token=${token}`);
+    // Always redirect to the React frontend callback page
+    // The React frontend will extract the token from the URL and save it
+    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    return res.redirect(`${clientUrl}/auth/callback?token=${token}`);
   } catch (error) {
     next(error);
   }

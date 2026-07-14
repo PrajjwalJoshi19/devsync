@@ -25,6 +25,7 @@ import { useAuth } from './context/AuthContext';
 
 // Pages
 import LoginPage from './pages/LoginPage';
+import LandingPage from './pages/LandingPage';
 import RegisterPage from './pages/RegisterPage';
 import AuthCallbackPage from './pages/AuthCallbackPage';
 import DashboardPage from './pages/DashboardPage';
@@ -41,11 +42,8 @@ const App = () => {
     <Routes>
       {/* ── PUBLIC ROUTES ─────────────────────────────────────────────── */}
 
-      {/* Root path: redirect to dashboard if logged in, login if not */}
-      <Route
-        path="/"
-        element={user ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />}
-      />
+      {/* Root path: Landing Page (it internally redirects to dashboard if logged in) */}
+      <Route path="/" element={<LandingPage />} />
 
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
